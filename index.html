@@ -1,1 +1,422 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>FlowerShop</title></head><body></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Цветочный магазин — Живые букеты с доставкой</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;color:#2d2d2d;background:#fff}
+a{text-decoration:none;color:inherit}
+:root{--pink:#e75480;--light:#fff5f8;--dark:#1a1a1a;--gray:#f7f7f7}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);z-index:100;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.logo{font-size:1.5rem;font-weight:700;color:var(--pink)}.logo span{color:#2d2d2d}
+.nav-links{display:flex;gap:28px;font-size:.93rem}
+.nav-links a:hover{color:var(--pink)}
+.nav-btn{background:var(--pink);color:#fff;padding:9px 22px;border-radius:24px;font-weight:600;font-size:.9rem;transition:.2s}
+.nav-btn:hover{background:#c73d6a}
+
+/* HERO */
+#hero{min-height:100vh;background:linear-gradient(135deg,#fff0f5 0%,#ffe4ee 60%,#ffd6e7 100%);display:flex;align-items:center;padding:100px 40px 60px;gap:60px;justify-content:center}
+.hero-text{max-width:520px}
+.hero-badge{display:inline-block;background:#fde8f0;color:var(--pink);padding:6px 16px;border-radius:20px;font-size:.85rem;font-weight:600;margin-bottom:20px}
+.hero-text h1{font-size:3rem;line-height:1.2;font-weight:800;margin-bottom:18px}
+.hero-text h1 span{color:var(--pink)}
+.hero-text p{font-size:1.1rem;color:#666;margin-bottom:32px;line-height:1.7}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--pink);color:#fff;padding:14px 32px;border-radius:30px;font-weight:700;font-size:1rem;transition:.2s;box-shadow:0 6px 20px rgba(231,84,128,.35)}
+.btn-primary:hover{background:#c73d6a;transform:translateY(-2px)}
+.btn-outline{border:2px solid var(--pink);color:var(--pink);padding:13px 30px;border-radius:30px;font-weight:600;font-size:1rem;transition:.2s}
+.btn-outline:hover{background:var(--pink);color:#fff}
+.hero-img{flex-shrink:0;width:480px;height:420px;border-radius:32px;overflow:hidden;box-shadow:0 20px 60px rgba(231,84,128,.2)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-stats{display:flex;gap:32px;margin-top:36px}
+.stat span{display:block;font-size:1.8rem;font-weight:800;color:var(--pink)}.stat p{font-size:.82rem;color:#888}
+
+/* SECTION COMMON */
+section{padding:80px 40px}
+.section-tag{text-align:center;color:var(--pink);font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.section-title{text-align:center;font-size:2rem;font-weight:800;margin-bottom:12px}
+.section-sub{text-align:center;color:#777;margin-bottom:50px;font-size:1rem;max-width:540px;margin-left:auto;margin-right:auto}
+
+/* CATALOG */
+#catalog{background:var(--gray)}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;max-width:1100px;margin:0 auto}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.07);transition:.25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(231,84,128,.15)}
+.card-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:5rem}
+.card-img.roses{background:linear-gradient(135deg,#ffe0ea,#ffc2d1)}
+.card-img.peonies{background:linear-gradient(135deg,#f9d6ff,#e8b4ff)}
+.card-img.tulips{background:linear-gradient(135deg,#ffe5c2,#ffd09b)}
+.card-img.lilies{background:linear-gradient(135deg,#d6f5e3,#a8edcc)}
+.card-img.sunflowers{background:linear-gradient(135deg,#fff9c2,#ffed80)}
+.card-img.mix{background:linear-gradient(135deg,#ffe0ea,#f9d6ff)}
+.card-body{padding:18px 20px 22px}
+.card-title{font-size:1.05rem;font-weight:700;margin-bottom:6px}
+.card-desc{font-size:.85rem;color:#888;margin-bottom:14px;line-height:1.5}
+.card-footer{display:flex;align-items:center;justify-content:space-between}
+.price{font-size:1.2rem;font-weight:800;color:var(--pink)}
+.old-price{font-size:.82rem;color:#bbb;text-decoration:line-through;margin-left:6px}
+.add-btn{background:var(--pink);color:#fff;border:none;padding:8px 18px;border-radius:20px;cursor:pointer;font-weight:600;font-size:.85rem;transition:.2s}
+.add-btn:hover{background:#c73d6a}
+
+/* BENEFITS */
+#benefits{background:#fff}
+.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;max-width:1000px;margin:0 auto}
+.benefit-card{text-align:center;padding:36px 24px;border-radius:24px;background:var(--light);transition:.2s}
+.benefit-card:hover{box-shadow:0 8px 28px rgba(231,84,128,.12);transform:translateY(-4px)}
+.benefit-icon{width:80px;height:80px;border-radius:50%;background:#fff;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(231,84,128,.15);overflow:hidden}
+.benefit-icon img{width:52px;height:52px;object-fit:contain}
+.benefit-card h3{font-size:1.1rem;font-weight:700;margin-bottom:10px}
+.benefit-card p{color:#888;font-size:.88rem;line-height:1.6}
+
+/* REVIEWS */
+#reviews{background:var(--gray)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1000px;margin:0 auto}
+.review-card{background:#fff;border-radius:20px;padding:28px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.review-header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.avatar{width:48px;height:48px;border-radius:50%;font-size:1.3rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.av1{background:#fde8f0}.av2{background:#e8f5e9}.av3{background:#e8eaf6}.av4{background:#fff8e1}
+.review-name{font-weight:700;font-size:.95rem}
+.review-date{font-size:.78rem;color:#bbb}
+.stars{color:#f5a623;font-size:.95rem;margin-bottom:10px}
+.review-text{color:#666;font-size:.88rem;line-height:1.6}
+
+/* ORDER FORM */
+#order{background:linear-gradient(135deg,#fff0f5,#ffe4ee)}
+.form-wrap{max-width:620px;margin:0 auto;background:#fff;border-radius:28px;padding:44px 48px;box-shadow:0 12px 40px rgba(231,84,128,.12)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:.85rem;font-weight:600;color:#555}
+.form-group input,.form-group select,.form-group textarea{border:1.5px solid #e8d5db;border-radius:12px;padding:12px 16px;font-size:.93rem;outline:none;transition:.2s;font-family:inherit}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(231,84,128,.1)}
+.form-group textarea{resize:vertical;min-height:100px}
+.submit-btn{width:100%;background:var(--pink);color:#fff;border:none;padding:16px;border-radius:30px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:10px;transition:.2s;box-shadow:0 6px 20px rgba(231,84,128,.3)}
+.submit-btn:hover{background:#c73d6a;transform:translateY(-2px)}
+
+/* CONTACTS */
+#contacts{background:#fff}
+.contacts-wrap{display:flex;gap:60px;max-width:1000px;margin:0 auto;align-items:flex-start;flex-wrap:wrap}
+.contacts-info{flex:1;min-width:260px}
+.contacts-info h3{font-size:1.4rem;font-weight:700;margin-bottom:24px}
+.contact-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
+.c-icon{width:44px;height:44px;background:var(--light);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.c-label{font-size:.8rem;color:#aaa;margin-bottom:3px}
+.c-val{font-weight:600;font-size:.95rem}
+.contacts-map{flex:1;min-width:280px;background:linear-gradient(135deg,#ffe0ea,#ffd6e7);border-radius:24px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:3rem;color:var(--pink)}
+.contacts-map p{font-size:.9rem;color:#999;margin-top:10px;font-size:.85rem}
+.social-links{display:flex;gap:14px;margin-top:28px}
+.social-btn{width:42px;height:42px;border-radius:50%;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:.2s}
+.social-btn:hover{background:var(--pink);color:#fff}
+
+/* FOOTER */
+footer{background:#1a1a1a;color:#fff;padding:28px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+footer .logo{color:var(--pink)}
+footer p{color:#888;font-size:.83rem}
+footer .footer-links{display:flex;gap:20px;font-size:.83rem;color:#aaa}
+
+@media(max-width:768px){
+#hero{flex-direction:column;padding:100px 20px 50px;text-align:center}
+.hero-img{width:100%;height:260px}
+.hero-text h1{font-size:2rem}
+.hero-stats{justify-content:center}
+nav{padding:14px 20px}
+.nav-links{display:none}
+section{padding:60px 20px}
+.form-wrap{padding:28px 20px}
+.form-grid{grid-template-columns:1fr}
+.contacts-wrap{flex-direction:column}
+footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">🌸 Bloom<span>Studio</span></div>
+<div class="nav-links">
+<a href="#catalog">Каталог</a>
+<a href="#benefits">О нас</a>
+<a href="#reviews">Отзывы</a>
+<a href="#order">Заказать</a>
+<a href="#contacts">Контакты</a>
+</div>
+<a href="#order" class="nav-btn">Заказать букет</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+<div class="hero-text">
+<div class="hero-badge">🌷 Свежие цветы каждый день</div>
+<h1>Букеты, которые <span>говорят за вас</span></h1>
+<p>Живые цветы с любовью и заботой. Доставка за 2 часа, авторские букеты, свежие композиции для любого повода.</p>
+<div class="hero-btns">
+<a href="#catalog" class="btn-primary">Смотреть каталог</a>
+<a href="#order" class="btn-outline">Заказать букет</a>
+</div>
+<div class="hero-stats">
+<div class="stat"><span>5 000+</span><p>Довольных клиентов</p></div>
+<div class="stat"><span>2 ч</span><p>Доставка по городу</p></div>
+<div class="stat"><span>300+</span><p>Видов цветов</p></div>
+</div>
+</div>
+<div class="hero-img">
+<img src="assets/images/hero.png" alt="Роскошные букеты BloomStudio" onerror="this.parentElement.style.background='linear-gradient(135deg,#ffc2d1,#ffb3c6)';this.style.display='none'">
+</div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog">
+<div class="section-tag">Наши работы</div>
+<h2 class="section-title">Каталог цветов и букетов</h2>
+<p class="section-sub">Ручная работа флористов, только свежие цветы, каждый букет — маленький шедевр</p>
+<div class="catalog-grid">
+<div class="card">
+<div class="card-img roses">🌹</div>
+<div class="card-body">
+<div class="card-title">Букет из роз «Классика»</div>
+<div class="card-desc">25 бархатных красных роз, упакованных в крафт-бумагу с атласной лентой</div>
+<div class="card-footer"><span class="price">2 900 ₽<span class="old-price">3 500 ₽</span></span><button class="add-btn">Заказать</button></div>
+</div>
+</div>
+<div class="card">
+<div class="card-img peonies">🌸</div>
+<div class="card-body">
+<div class="card-title">Пионы «Нежность»</div>
+<div class="card-desc">15 пышных розовых пионов — идеальный подарок для самых нежных моментов</div>
+<div class="card-footer"><span class="price">3 400 ₽</span><button class="add-btn">Заказать</button></div>
+</div>
+</div>
+<div class="card">
+<div class="card-img tulips">🌷</div>
+<div class="card-body">
+<div class="card-title">Тюльпаны «Весна»</div>
+<div class="card-desc">51 тюльпан разных оттенков — яркое весеннее настроение в каждом стебле</div>
+<div class="card-footer"><span class="price">1 800 ₽<span class="old-price">2 200 ₽</span></span><button class="add-btn">Заказать</button></div>
+</div>
+</div>
+<div class="card">
+<div class="card-img lilies">🪷</div>
+<div class="card-body">
+<div class="card-title">Лилии «Аромат»</div>
+<div class="card-desc">Белоснежные лилии с нежным ароматом — символ чистоты и элегантности</div>
+<div class="card-footer"><span class="price">2 200 ₽</span><button class="add-btn">Заказать</button></div>
+</div>
+</div>
+<div class="card">
+<div class="card-img sunflowers">🌻</div>
+<div class="card-body">
+<div class="card-title">Подсолнухи «Солнце»</div>
+<div class="card-desc">Яркий букет из 15 подсолнухов — заряд позитива и тепла на весь день</div>
+<div class="card-footer"><span class="price">1 600 ₽</span><button class="add-btn">Заказать</button></div>
+</div>
+</div>
+<div class="card">
+<div class="card-img mix">💐</div>
+<div class="card-body">
+<div class="card-title">Авторский микс «Сюрприз»</div>
+<div class="card-desc">Уникальная композиция от флориста: розы, пионы, эустома и зелень в шляпной коробке</div>
+<div class="card-footer"><span class="price">4 500 ₽</span><button class="add-btn">Заказать</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+<div class="section-tag">Почему мы</div>
+<h2 class="section-title">Преимущества BloomStudio</h2>
+<p class="section-sub">Мы создаём букеты с душой и доставляем радость вовремя</p>
+<div class="benefits-grid">
+<div class="benefit-card">
+<div class="benefit-icon">
+<img src="assets/images/icon-bouquet.png" alt="Букеты" onerror="this.parentElement.innerHTML='💐'">
+</div>
+<h3>Авторские букеты</h3>
+<p>Каждая композиция — работа опытного флориста. Никакого шаблона, только творчество и любовь к делу.</p>
+</div>
+<div class="benefit-card">
+<div class="benefit-icon">
+<img src="assets/images/icon-delivery.png" alt="Доставка" onerror="this.parentElement.innerHTML='🚚'">
+</div>
+<h3>Быстрая доставка</h3>
+<p>Доставим букет за 2 часа в любую точку города. Работаем 7 дней в неделю с 8:00 до 22:00.</p>
+</div>
+<div class="benefit-card">
+<div class="benefit-icon">
+<img src="assets/images/icon-care.png" alt="Забота" onerror="this.parentElement.innerHTML='❤️'">
+</div>
+<h3>Забота и любовь</h3>
+<p>Каждый цветок проходит строгий контроль качества. Только свежие поставки от проверенных питомников.</p>
+</div>
+<div class="benefit-card">
+<div class="benefit-icon" style="font-size:2rem">💳</div>
+<h3>Удобная оплата</h3>
+<p>Принимаем карты, наличные и онлайн-оплату. Рассрочка на корпоративные заказы от 10 000 ₽.</p>
+</div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+<div class="section-tag">Отзывы</div>
+<h2 class="section-title">Что говорят клиенты</h2>
+<p class="section-sub">Более 5 000 счастливых покупателей уже оценили нашу работу</p>
+<div class="reviews-grid">
+<div class="review-card">
+<div class="review-header">
+<div class="avatar av1">👩</div>
+<div><div class="review-name">Анна Соколова</div><div class="review-date">15 ноября 2024</div></div>
+</div>
+<div class="stars">★★★★★</div>
+<p class="review-text">Заказала букет из роз маме на день рождения. Доставили вовремя, цветы свежайшие, упаковка — произведение искусства. Мама была в восторге! Теперь только сюда.</p>
+</div>
+<div class="review-card">
+<div class="review-header">
+<div class="avatar av2">👨</div>
+<div><div class="review-name">Михаил Орлов</div><div class="review-date">3 декабря 2024</div></div>
+</div>
+<div class="stars">★★★★★</div>
+<p class="review-text">Делал сюрприз для жены. Помогли с выбором букета по телефону, предложили отличный вариант. Жена была в слезах от радости. Спасибо за профессионализм!</p>
+</div>
+<div class="review-card">
+<div class="review-header">
+<div class="avatar av3">👩‍💼</div>
+<div><div class="review-name">Екатерина Лебедева</div><div class="review-date">20 января 2025</div></div>
+</div>
+<div class="stars">★★★★★</div>
+<p class="review-text">Оформляли цветы на корпоратив — 30 букетов для партнёров. Всё сделали точно в срок, каждый букет идеален. Теперь наш постоянный партнёр на все мероприятия.</p>
+</div>
+<div class="review-card">
+<div class="review-header">
+<div class="avatar av4">👩</div>
+<div><div class="review-name">Дарья Петрова</div><div class="review-date">8 марта 2025</div></div>
+</div>
+<div class="stars">★★★★★</div>
+<p class="review-text">В праздник 8 марта доставили раньше обещанного! Пионы стояли две недели, не завяли. Цена честная, качество на высоте. Рекомендую всем подругам!</p>
+</div>
+</div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order">
+<div class="section-tag">Заказать</div>
+<h2 class="section-title">Оформить заказ</h2>
+<p class="section-sub">Заполните форму — перезвоним в течение 15 минут и уточним детали</p>
+<div class="form-wrap">
+<form onsubmit="handleSubmit(event)">
+<div class="form-grid">
+<div class="form-group">
+<label>Ваше имя *</label>
+<input type="text" placeholder="Иван Иванов" required>
+</div>
+<div class="form-group">
+<label>Телефон *</label>
+<input type="tel" placeholder="+7 (900) 000-00-00" required>
+</div>
+<div class="form-group full">
+<label>Выберите букет</label>
+<select>
+<option>Букет из роз «Классика» — 2 900 ₽</option>
+<option>Пионы «Нежность» — 3 400 ₽</option>
+<option>Тюльпаны «Весна» — 1 800 ₽</option>
+<option>Лилии «Аромат» — 2 200 ₽</option>
+<option>Подсолнухи «Солнце» — 1 600 ₽</option>
+<option>Авторский микс «Сюрприз» — 4 500 ₽</option>
+<option>Свой вариант (укажу в комментарии)</option>
+</select>
+</div>
+<div class="form-group">
+<label>Дата доставки</label>
+<input type="date">
+</div>
+<div class="form-group">
+<label>Адрес доставки</label>
+<input type="text" placeholder="ул. Цветочная, 1">
+</div>
+<div class="form-group full">
+<label>Пожелания к букету</label>
+<textarea placeholder="Напишите пожелания флористу: цвета, размер, поводу..."></textarea>
+</div>
+</div>
+<button type="submit" class="submit-btn">🌸 Оформить заказ</button>
+</form>
+</div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+<div class="section-tag">Контакты</div>
+<h2 class="section-title">Как нас найти</h2>
+<p class="section-sub">Ждём вас в нашем магазине или принимаем заказы онлайн</p>
+<div class="contacts-wrap">
+<div class="contacts-info">
+<h3>BloomStudio</h3>
+<div class="contact-item">
+<div class="c-icon">📍</div>
+<div><div class="c-label">Адрес</div><div class="c-val">ул. Цветочная, д. 12, Москва</div></div>
+</div>
+<div class="contact-item">
+<div class="c-icon">📞</div>
+<div><div class="c-label">Телефон</div><div class="c-val">+7 (495) 123-45-67</div></div>
+</div>
+<div class="contact-item">
+<div class="c-icon">✉️</div>
+<div><div class="c-label">Email</div><div class="c-val">hello@bloomstudio.ru</div></div>
+</div>
+<div class="contact-item">
+<div class="c-icon">🕐</div>
+<div><div class="c-label">Режим работы</div><div class="c-val">Ежедневно 8:00 — 22:00</div></div>
+</div>
+<div class="social-links">
+<a href="#" class="social-btn">📸</a>
+<a href="#" class="social-btn">💬</a>
+<a href="#" class="social-btn">🐦</a>
+<a href="#" class="social-btn">📘</a>
+</div>
+</div>
+<div class="contacts-map">
+<span>🗺️</span>
+<p>ул. Цветочная, д. 12</p>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="logo">🌸 Bloom<span style="color:#fff">Studio</span></div>
+<p>© 2025 BloomStudio. Все права защищены.</p>
+<div class="footer-links">
+<a href="#">Политика конфиденциальности</a>
+<a href="#">Условия доставки</a>
+</div>
+</footer>
+
+<script>
+function handleSubmit(e){
+e.preventDefault();
+const btn=e.target.querySelector('.submit-btn');
+btn.textContent='✅ Заказ отправлен!';
+btn.style.background='#2e7d32';
+setTimeout(()=>{btn.textContent='🌸 Оформить заказ';btn.style.background='';e.target.reset();},3000);
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+a.addEventListener('click',function(e){
+e.preventDefault();
+const t=document.querySelector(this.getAttribute('href'));
+if(t)t.scrollIntoView({behavior:'smooth'});
+});
+});
+document.querySelectorAll('.add-btn').forEach(btn=>{
+btn.addEventListener('click',function(){
+const orig=this.textContent;
+this.textContent='✓ Добавлено';
+this.style.background='#2e7d32';
+setTimeout(()=>{this.textContent=orig;this.style.background='';},2000);
+});
+});
+</script>
+</body>
+</html>
